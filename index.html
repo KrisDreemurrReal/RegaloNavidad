@@ -41,7 +41,7 @@
         <div id="estadoCarga">Conectando con los servidores...</div>
     </div>
     <video id="videoFinal" class="video-pantalla-completa" src="buuu.mp4" playsinline preload="auto"></video>
-    <video id="videoNo" class="video-pantalla-completa" src="oruga doxeo.mp4" loop playsinline preload="auto"></video>
+    <video id="videoNo" class="video-pantalla-completa" src="oruga-doxeo.mp4" loop playsinline preload="auto"></video>
     <audio id="musicaFondo" src="AUDIO_DRONE.ogg" loop preload="auto"></audio>
     <audio id="sonidoSelect" src="select.mp3" preload="auto"></audio>
     <script>
@@ -113,20 +113,22 @@
             botonesActivos = false; droneEnLoop = false; $('musicaFondo').loop = false;
             $('textoPrincipal').style.display = 'none'; $('contenedorBotones').style.display = 'none'; $('contenedorCarga').style.display = 'flex';
             let p = 0;
+            const mensajes = ["Conectando con los servidores...", "Verificando disponibilidad...", "Generando código único...", "Aplicando encriptación..."];
             function avanzar() {
                 if (p >= 100) {
                     $('barraProgreso').style.width = '100%'; $('porcentajeTexto').textContent = '100%'; $('estadoCarga').textContent = '¡Código generado con éxito!';
                     setTimeout(() => { mutearTodo(); $('contenedorCarga').style.display = 'none'; $('videoFinal').style.display = 'block'; $('videoFinal').volume = 1; $('videoFinal').play().catch(() => {}); }, 800);
                     return;
                 }
-                p = Math.min(100, p + (Math.random() < 0.15 ? 2 : 1));
-                $('barraProgreso').style.width = p + '%'; $('porcentajeTexto').textContent = p + '%';
-                $('estadoCarga').textContent = p < 20 ? 'Conectando con los servidores...' : p < 45 ? 'Verificando disponibilidad de saldo...' : p < 70 ? 'Generando clave alfanumérica única...' : p < 90 ? 'Encriptando código de canje...' : 'Finalizando validación...';
-                setTimeout(avanzar, Math.floor(Math.random() * 800) + 500);
+                p += Math.floor(Math.random() * 12) + 4;
+                if (p > 100) p = 100;
+                $('barraProgreso').style.width = p + '%';
+                $('porcentajeTexto').textContent = p + '%';
+                $('estadoCarga').textContent = mensajes[Math.min(Math.floor(p / 25), mensajes.length - 1)];
+                setTimeout(avanzar, Math.random() * 400 + 200);
             }
             avanzar();
         });
     </script>
 </body>
 </html>
-
